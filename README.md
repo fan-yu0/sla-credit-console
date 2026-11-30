@@ -6,7 +6,7 @@ inclusive billing interval; anyone can trigger a validator-backed assessment and
 price the resulting service credit. A report that covers a different interval, or
 whose interval cannot be determined, routes to human review.
 
-**Live app:** https://ff12yy.github.io/sla-credit-console/
+**Live app:** https://fan-yu0.github.io/sla-credit-console/
 
 ## Live contract and sample
 

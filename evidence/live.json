@@ -4,7 +4,7 @@
   "deploy_tx": "0x8117c5462ea4dd53e73f5addb45a67e166289f5a50c8c80caae59231cc455de1",
   "publisher": "0x4Af67432f94b54191174b5E039eeC288757953aE",
   "claim_id": "nw-2026-11c",
-  "status_url": "https://raw.githubusercontent.com/Fan-Yu0/sla-credit-console/master/examples/service-status.md",
+  "status_url": "https://raw.githubusercontent.com/fan-yu0/sla-credit-console/master/examples/service-status.md",
   "register_tx": "0x5d232a7a8200a5e68b44e7dccae4fb77c688c705bd56d7519f3290c43caa076f",
   "assess_tx": "0x15ee43b5998f1e49df485a21c2a27b589a7619a54304c59d08e7d0d304a7d3a3",
   "claim": {
@@ -23,7 +23,7 @@
     "required_uptime_bps": 9990,
     "round": 1,
     "state": 1,
-    "status_url": "https://raw.githubusercontent.com/Fan-Yu0/sla-credit-console/master/examples/service-status.md",
+    "status_url": "https://raw.githubusercontent.com/fan-yu0/sla-credit-console/master/examples/service-status.md",
     "summary": "The report covers November 1-30, 2026. Incident INC-4412 affected the card authorisation endpoint in eu-west-1 on November 7 from 02:14 to 03:40 UTC, matching the stated 86 minutes of unavailability. All other days were reported fully available.",
     "total_minutes": 43200,
     "uptime_bps": 9980,
