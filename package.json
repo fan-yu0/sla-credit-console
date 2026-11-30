@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "A GenLayer console for evidence-backed SLA uptime and service-credit adjudication.",
-  "homepage": "https://Fan-Yu0.github.io/sla-credit-console/",
+  "homepage": "https://ff12yy.github.io/sla-credit-console/",
   "repository": {
     "type": "git",
     "url": "https://github.com/Fan-Yu0/sla-credit-console.git"

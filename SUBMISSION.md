@@ -30,7 +30,7 @@ The sample shows Tier 1 credit, 9980 bps uptime, 86 downtime minutes of 43200, m
 
 ## Links
 
-- Website: https://Fan-Yu0.github.io/sla-credit-console/
+- Website: https://ff12yy.github.io/sla-credit-console/
 - Repository: https://github.com/Fan-Yu0/sla-credit-console
 - Contract: https://explorer-studio.genlayer.com/address/0xBa500e539f8a27b8d9ad3a08dBb8F8cDb617aA9a
 - Contract source: https://github.com/Fan-Yu0/sla-credit-console/blob/master/contracts/sla_credit_adjudicator.py
