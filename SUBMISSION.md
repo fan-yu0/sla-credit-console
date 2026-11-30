@@ -22,18 +22,18 @@ SLA Uptime Credit Console is a complete GenLayer application for machine-to-mach
 
 ## Usage step 1
 
-Open the live console and inspect `nw-2026-11` without connecting a wallet.
+Open the live console and inspect `nw-2026-11c` without connecting a wallet.
 
 ## Expected verification result
 
-The sample shows Tier 1 credit, 9980 bps uptime, 86 downtime minutes of 43200, 1000 bps credit, consistent evidence, and credit owed = yes. A reviewer can connect any EIP-1193 wallet, register a unique SLA claim, and run a new finalized assessment on gasless StudioNet.
+The sample shows Tier 1 credit, 9980 bps uptime, 86 downtime minutes of 43200, matched 2026-11-01..2026-11-30 coverage, 1000 bps credit, consistent evidence, and credit owed = yes. A reviewer can connect any EIP-1193 wallet, register a unique SLA claim, and run a new finalized assessment on gasless StudioNet.
 
 ## Links
 
 - Website: https://Fan-Yu0.github.io/sla-credit-console/
 - Repository: https://github.com/Fan-Yu0/sla-credit-console
-- Contract: https://explorer-studio.genlayer.com/address/0x024C5EC0B21D9d349A57259e37398a6A16524562
-- Underlying contract: https://github.com/Fan-Yu0/sla-credit-adjudicator
+- Contract: https://explorer-studio.genlayer.com/address/0xBa500e539f8a27b8d9ad3a08dBb8F8cDb617aA9a
+- Contract source: https://github.com/Fan-Yu0/sla-credit-console/blob/master/contracts/sla_credit_adjudicator.py
 - Required evidence: https://github.com/Fan-Yu0/sla-credit-console
 
 ## Submission status
@@ -41,6 +41,9 @@ The sample shows Tier 1 credit, 9980 bps uptime, 86 downtime minutes of 43200, 1
 - Contract tests: `python -m pytest tests/direct -q` covers matching, mismatched and
   unknown report coverage.
 - `npm run check`: lint clean, frontend tests passed, production build successful.
+- Live verification on 2026-11-30: claim `nw-2026-11c` returned decision 2 (Tier 1),
+  9980 bps uptime, 86 downtime minutes of 43200, coverage status 1 (matched), 1000 bps
+  credit, and `is_credit_owed = true`.
 - Portal Projects form filled and left ready for interactive reCAPTCHA and final
   submission confirmation on 2026-11-24. Screenshot:
   `../artifacts/sla_project_form_ready.png`.

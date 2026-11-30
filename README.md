@@ -10,11 +10,14 @@ whose interval cannot be determined, routes to human review.
 
 ## Live contract and sample
 
-- StudioNet contract: [`0x024C5EC0B21D9d349A57259e37398a6A16524562`](https://explorer-studio.genlayer.com/address/0x024C5EC0B21D9d349A57259e37398a6A16524562)
+- StudioNet contract: [`0xBa500e539f8a27b8d9ad3a08dBb8F8cDb617aA9a`](https://explorer-studio.genlayer.com/address/0xBa500e539f8a27b8d9ad3a08dBb8F8cDb617aA9a)
 - Contract source: [`contracts/sla_credit_adjudicator.py`](./contracts/sla_credit_adjudicator.py)
 - 18 direct-mode contract tests: [`tests/direct`](./tests/direct)
-- Live claim `nw-2026-11`: 86 minutes down in a 30-day period, 99.80% measured uptime
+- Deploy transaction: `0x8117c5462ea4dd53e73f5addb45a67e166289f5a50c8c80caae59231cc455de1`
+- Live claim `nw-2026-11c`: report coverage `2026-11-01..2026-11-30` matched the
+  registered interval, 86 minutes down in a 30-day period, 99.80% measured uptime
   against a 99.90% target, Tier 1 credit of 10% of the monthly fee.
+- Assessment transaction: `0x15ee43b5998f1e49df485a21c2a27b589a7619a54304c59d08e7d0d304a7d3a3`
 
 ## Use it
 

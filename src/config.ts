@@ -11,17 +11,17 @@ export const EXPLORER_URL = 'https://explorer-studio.genlayer.com'
 export const CONTRACT_URL = EXPLORER_URL + '/address/' + CONTRACT_ADDRESS
 export const SOURCE_URL = 'https://github.com/Fan-Yu0/sla-credit-console'
 export const CONTRACT_SOURCE_URL =
-  'https://github.com/Fan-Yu0/sla-credit-console/blob/main/contracts/sla_credit_adjudicator.py'
+  'https://github.com/Fan-Yu0/sla-credit-console/blob/master/contracts/sla_credit_adjudicator.py'
 export const POLICY_URL =
-  'https://github.com/Fan-Yu0/sla-credit-console/blob/main/examples/sla-policy.md'
+  'https://github.com/Fan-Yu0/sla-credit-console/blob/master/examples/sla-policy.md'
 
-export const SAMPLE_CLAIM_ID = 'nw-2026-11'
+export const SAMPLE_CLAIM_ID = 'nw-2026-11c'
 
 export const SAMPLE_FORM: ClaimForm = {
   claimId: 'nw-2026-12-demo',
   vendor: 'Northwind Payments',
   statusUrl:
-    'https://raw.githubusercontent.com/Fan-Yu0/sla-credit-console/main/examples/service-status.md',
+    'https://raw.githubusercontent.com/Fan-Yu0/sla-credit-console/master/examples/service-status.md',
   requiredUptimeBps: '9990',
   periodStart: '2026-12-01',
   periodEnd: '2026-12-31',
