@@ -258,7 +258,8 @@ export async function registerClaim(
       form.vendor.trim().replace(/\s+/g, ' '),
       form.statusUrl.trim(),
       Number(form.requiredUptimeBps),
-      Number(form.periodDays),
+      form.periodStart.trim(),
+      form.periodEnd.trim(),
     ],
     onPhase,
   )

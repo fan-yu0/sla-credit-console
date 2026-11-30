@@ -2,7 +2,7 @@ import type { ClaimForm } from './types'
 
 export const CONTRACT_ADDRESS =
   import.meta.env.VITE_CONTRACT_ADDRESS ||
-  '0x024C5EC0B21D9d349A57259e37398a6A16524562'
+  '0xBa500e539f8a27b8d9ad3a08dBb8F8cDb617aA9a'
 
 export const GENLAYER_RPC_URL =
   import.meta.env.VITE_GENLAYER_RPC_URL || 'https://studio.genlayer.com/api'
@@ -11,9 +11,9 @@ export const EXPLORER_URL = 'https://explorer-studio.genlayer.com'
 export const CONTRACT_URL = EXPLORER_URL + '/address/' + CONTRACT_ADDRESS
 export const SOURCE_URL = 'https://github.com/Fan-Yu0/sla-credit-console'
 export const CONTRACT_SOURCE_URL =
-  'https://github.com/Fan-Yu0/sla-credit-adjudicator'
+  'https://github.com/Fan-Yu0/sla-credit-console/blob/main/contracts/sla_credit_adjudicator.py'
 export const POLICY_URL =
-  'https://github.com/Fan-Yu0/sla-credit-adjudicator/blob/master/examples/sla-policy.md'
+  'https://github.com/Fan-Yu0/sla-credit-console/blob/main/examples/sla-policy.md'
 
 export const SAMPLE_CLAIM_ID = 'nw-2026-11'
 
@@ -21,9 +21,10 @@ export const SAMPLE_FORM: ClaimForm = {
   claimId: 'nw-2026-12-demo',
   vendor: 'Northwind Payments',
   statusUrl:
-    'https://raw.githubusercontent.com/Fan-Yu0/sla-credit-adjudicator/master/examples/service-status.md',
+    'https://raw.githubusercontent.com/Fan-Yu0/sla-credit-console/main/examples/service-status.md',
   requiredUptimeBps: '9990',
-  periodDays: '30',
+  periodStart: '2026-12-01',
+  periodEnd: '2026-12-31',
 }
 
 export const DECISION_META = {
@@ -37,6 +38,12 @@ export const DECISION_META = {
   3: { label: 'Tier 2 credit', tone: 'tier2', description: 'The shortfall is greater than 10 and at most 50 basis points.' },
   4: { label: 'Tier 3 credit', tone: 'blocked', description: 'The shortfall exceeds 50 basis points.' },
   5: { label: 'Review required', tone: 'review', description: 'Evidence is unreadable, contradictory, or outside the billing period.' },
+} as const
+
+export const COVERAGE_META = {
+  0: { label: 'Unknown', tone: 'warn', description: 'The report does not state a bounded period.' },
+  1: { label: 'Matched', tone: 'ok', description: 'The report covers exactly the registered billing interval.' },
+  2: { label: 'Mismatched', tone: 'warn', description: 'The report covers a different billing interval.' },
 } as const
 
 export const CREDIT_TIERS = [

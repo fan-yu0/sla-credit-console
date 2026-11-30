@@ -27,6 +27,8 @@ export function normalizeClaim(raw: unknown): CreditClaim | null {
     vendor: String(record.vendor ?? ''),
     statusUrl: String(record.status_url ?? record.statusUrl ?? ''),
     requiredUptimeBps: asNumber(record.required_uptime_bps ?? record.requiredUptimeBps),
+    periodStart: String(record.period_start ?? record.periodStart ?? ''),
+    periodEnd: String(record.period_end ?? record.periodEnd ?? ''),
     periodDays: asNumber(record.period_days ?? record.periodDays),
     state: asNumber(record.state),
     decision: asNumber(record.decision),
@@ -35,6 +37,9 @@ export function normalizeClaim(raw: unknown): CreditClaim | null {
     downtimeMinutes: asNumber(record.downtime_minutes ?? record.downtimeMinutes),
     totalMinutes: asNumber(record.total_minutes ?? record.totalMinutes),
     consistency: String(record.consistency ?? 'insufficient'),
+    coverageStart: String(record.coverage_start ?? record.coverageStart ?? ''),
+    coverageEnd: String(record.coverage_end ?? record.coverageEnd ?? ''),
+    coverageStatus: asNumber(record.coverage_status ?? record.coverageStatus),
     summary: String(record.summary ?? ''),
     round: asNumber(record.round),
   }

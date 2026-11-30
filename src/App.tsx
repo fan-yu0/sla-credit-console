@@ -234,7 +234,8 @@ function App() {
             <h1>SLA Uptime Credit Console</h1>
             <p>
               Register a service claim, verify the vendor's public incident
-              evidence with GenLayer, and price the resulting credit.
+              evidence with GenLayer, and price the resulting credit. The
+              report must cover the registered billing interval.
             </p>
           </div>
           <div className="heading-meta">
@@ -292,9 +293,10 @@ function App() {
             <h2>One outage. One auditable credit.</h2>
             <p>
               Validators independently re-read the status report and agree on
-              downtime. The contract, not the LLM, calculates uptime and maps
-              the shortfall to this fixed schedule. Unreadable or contradictory
-              evidence fails closed to human review.
+              both the covered interval and downtime. The contract, not the
+              LLM, calculates uptime and maps the shortfall to this fixed
+              schedule. Unreadable, contradictory, mismatched, or unknown
+              coverage fails closed to human review.
             </p>
             <div className="credit-table" role="table" aria-label="SLA credit schedule">
               {CREDIT_TIERS.map((tier) => (
@@ -318,7 +320,7 @@ function App() {
               <span className="step-number">02</span>
               <div>
                 <strong>Agree</strong>
-                <p>Consensus is reached on downtime and evidence consistency.</p>
+                <p>Consensus is reached on coverage, downtime, and consistency.</p>
               </div>
             </div>
             <div>

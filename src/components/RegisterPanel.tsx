@@ -1,5 +1,6 @@
 import { FilePlus2, RotateCcw, ShieldPlus } from 'lucide-react'
 import type { FormErrors } from '../lib/validation'
+import { inclusiveBillingDays } from '../lib/validation'
 import { SAMPLE_CLAIM_ID } from '../config'
 import type { ClaimForm } from '../types'
 import { Field } from './Field'
@@ -23,6 +24,8 @@ export function RegisterPanel({
   onReset,
   onSubmit,
 }: RegisterPanelProps) {
+  const billingDays = inclusiveBillingDays(form.periodStart, form.periodEnd)
+
   return (
     <section className="tool-panel register-panel" aria-labelledby="register-title">
       <div className="panel-heading">
@@ -80,15 +83,38 @@ export function RegisterPanel({
           <span className="field-detail">9,990 bps = 99.90% required uptime</span>
         </Field>
 
-        <Field label="Billing period" htmlFor="period-days" hint="1–366 days" error={errors.periodDays}>
+        <Field
+          label="Billing interval start"
+          htmlFor="period-start"
+          hint="Inclusive"
+          error={errors.periodStart}
+        >
           <input
-            id="period-days"
-            value={form.periodDays}
-            onChange={(event) => onChange('periodDays', event.target.value)}
-            placeholder="30"
-            inputMode="numeric"
+            id="period-start"
+            type="date"
+            value={form.periodStart}
+            onChange={(event) => onChange('periodStart', event.target.value)}
           />
-          <span className="field-detail">The contract calculates total minutes as days × 1,440.</span>
+        </Field>
+
+        <Field
+          label="Billing interval end"
+          htmlFor="period-end"
+          hint="Inclusive"
+          error={errors.periodEnd}
+        >
+          <input
+            id="period-end"
+            type="date"
+            value={form.periodEnd}
+            onChange={(event) => onChange('periodEnd', event.target.value)}
+          />
+          <span className="field-detail">
+            {billingDays && billingDays > 0
+              ? `${billingDays} days = ${(billingDays * 1440).toLocaleString()} minutes. `
+              : ''}
+            The report must cover exactly this interval or the claim routes to review.
+          </span>
         </Field>
       </div>
 

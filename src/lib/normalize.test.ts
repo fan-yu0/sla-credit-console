@@ -9,6 +9,8 @@ describe('normalizeClaim', () => {
       vendor: 'Northwind Payments',
       status_url: 'https://status.example.com/november',
       required_uptime_bps: 9990,
+      period_start: '2026-11-01',
+      period_end: '2026-11-30',
       period_days: 30,
       state: 1,
       decision: 2,
@@ -17,6 +19,9 @@ describe('normalizeClaim', () => {
       downtime_minutes: 86,
       total_minutes: 43200,
       consistency: 'consistent',
+      coverage_start: '2026-11-01',
+      coverage_end: '2026-11-30',
+      coverage_status: 1,
       summary: 'One 86-minute incident.',
       round: 2,
     })
@@ -26,9 +31,14 @@ describe('normalizeClaim', () => {
       decision: 2,
       uptimeBps: 9980,
       creditBps: 1000,
+      periodStart: '2026-11-01',
+      periodEnd: '2026-11-30',
       downtimeMinutes: 86,
       totalMinutes: 43200,
       consistency: 'consistent',
+      coverageStart: '2026-11-01',
+      coverageEnd: '2026-11-30',
+      coverageStatus: 1,
       round: 2,
     })
   })

@@ -3,7 +3,8 @@ export interface ClaimForm {
   vendor: string
   statusUrl: string
   requiredUptimeBps: string
-  periodDays: string
+  periodStart: string
+  periodEnd: string
 }
 
 export interface CreditClaim {
@@ -12,6 +13,8 @@ export interface CreditClaim {
   vendor: string
   statusUrl: string
   requiredUptimeBps: number
+  periodStart: string
+  periodEnd: string
   periodDays: number
   state: number
   decision: number
@@ -20,6 +23,9 @@ export interface CreditClaim {
   downtimeMinutes: number
   totalMinutes: number
   consistency: string
+  coverageStart: string
+  coverageEnd: string
+  coverageStatus: number
   summary: string
   round: number
 }

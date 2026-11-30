@@ -18,7 +18,7 @@ Validator-backed SLA claims console that turns public incident evidence into det
 
 ## Description
 
-SLA Uptime Credit Console is a complete GenLayer application for machine-to-machine service agreements. Buyers register a vendor status page, uptime target, and billing period; anyone can run a consensus assessment. Validators independently fetch the public report and agree on downtime, then deterministic contract code computes uptime and maps the shortfall to a frozen 10%, 25%, or 50% monthly-fee credit schedule. Unreadable or contradictory reports route to human review. The console handles wallet signing, StudioNet switching, finalization, execution-result checks, and fresh public reads. It displays measured uptime, credit, evidence consistency and summary, the fixed policy table, and the live is_credit_owed integration result. The repository includes a responsive frontend, source, tests, documentation, and GitHub Pages deployment.
+SLA Uptime Credit Console is a complete GenLayer application for machine-to-machine service agreements. Buyers register a vendor status page, uptime target, and an explicit inclusive billing interval; anyone can run a consensus assessment. Validators independently fetch the public report and agree on both the period it actually covers and its downtime. Deterministic contract code verifies coverage matches the registered interval, computes uptime, and maps the shortfall to a frozen 10%, 25%, or 50% monthly-fee credit schedule. Mismatched or unknown coverage, unreadable or contradictory reports, and impossible downtime route to human review. The console handles wallet signing, StudioNet switching, finalization, execution-result checks, and fresh public reads. It displays measured uptime, credit, reported coverage, evidence consistency, the fixed policy table, and the live is_credit_owed result. The repository includes the adjudicator contract source, 18 direct-mode contract tests covering matching, mismatched and unknown coverage, a responsive frontend, documentation, and GitHub Pages deployment.
 
 ## Usage step 1
 
@@ -38,9 +38,9 @@ The sample shows Tier 1 credit, 9980 bps uptime, 86 downtime minutes of 43200, 1
 
 ## Submission status
 
-- Live site verified on 2026-11-24: Tier 1, 99.80% uptime, 86 minutes downtime,
-  10% credit, and `is_credit_owed = true` for `nw-2026-11`.
-- `npm run check`: lint clean, 25 tests passed, production build successful.
+- Contract tests: `python -m pytest tests/direct -q` covers matching, mismatched and
+  unknown report coverage.
+- `npm run check`: lint clean, frontend tests passed, production build successful.
 - Portal Projects form filled and left ready for interactive reCAPTCHA and final
   submission confirmation on 2026-11-24. Screenshot:
   `../artifacts/sla_project_form_ready.png`.

@@ -8,7 +8,7 @@ import {
   ShieldAlert,
   Timer,
 } from 'lucide-react'
-import { CONTRACT_URL, DECISION_META } from '../config'
+import { CONTRACT_URL, COVERAGE_META, DECISION_META } from '../config'
 import { percentFromBps } from '../lib/policy'
 import type { CreditClaim } from '../types'
 
@@ -65,6 +65,9 @@ export function AssessmentResult({
     DECISION_META[0]
   const consistencyTone =
     result.consistency === 'consistent' ? 'ok' : 'warn'
+  const coverage =
+    COVERAGE_META[result.coverageStatus as keyof typeof COVERAGE_META] ??
+    COVERAGE_META[0]
   const shortfall = Math.max(0, result.requiredUptimeBps - result.uptimeBps)
 
   return (
@@ -116,9 +119,11 @@ export function AssessmentResult({
           <small>consistency</small>
         </div>
         <div>
-          <span>Round</span>
-          <strong>{result.round}</strong>
-          <small>latest assessment</small>
+          <span>Coverage</span>
+          <strong className={coverage.tone === 'ok' ? 'metric-ok' : 'metric-warn'}>
+            {coverage.label}
+          </strong>
+          <small>billing interval</small>
         </div>
       </div>
 
@@ -158,8 +163,23 @@ export function AssessmentResult({
               <dd title={result.publisher}>{shorten(result.publisher)}</dd>
             </div>
             <div>
-              <dt>Billing period</dt>
-              <dd>{result.periodDays} days</dd>
+              <dt>Billing interval</dt>
+              <dd>
+                {result.periodStart || 'Unknown'} to {result.periodEnd || 'Unknown'} (
+                {result.periodDays} days)
+              </dd>
+            </div>
+            <div>
+              <dt>Reported coverage</dt>
+              <dd>
+                {result.coverageStart && result.coverageEnd
+                  ? result.coverageStart + ' to ' + result.coverageEnd
+                  : 'Not stated'}
+              </dd>
+            </div>
+            <div>
+              <dt>Coverage check</dt>
+              <dd className={coverage.tone}>{coverage.label}</dd>
             </div>
             <div>
               <dt>is_credit_owed()</dt>
